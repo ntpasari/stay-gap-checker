@@ -1,0 +1,47 @@
+* {box-sizing:border-box}
+body {margin:0; background:#f6f5ef; color:#153933; font:16px/1.5 system-ui,sans-serif}
+header, .bar {display:flex; align-items:center; justify-content:space-between; gap:8px}
+header {background:#123c35; color:white; padding:15px max(5%, (100% - 1080px)/2)}
+header span {color:#ffd291; font-size:24px; vertical-align:middle; margin-right:5px}
+main {width:min(90%,1080px); margin:42px auto}
+h1 {font:normal clamp(30px,5vw,52px)/1.1 Georgia,serif; letter-spacing:-1px; margin:0}
+p {margin:10px 0 24px; color:#465e59}
+.layout,.dates {display:grid; grid-template-columns:1.15fr 1fr; gap:22px; align-items:start}
+section {min-width:0; border:1px solid #d9dfd8; padding:24px; border-radius:16px; background:white}
+h2 {font-size:19px; margin:0}
+.dates + h2 {margin-top:24px}
+h3 {font:normal 30px Georgia,serif; margin:24px 0 0}
+fieldset {border:1px solid #d9dfd8; min-width:0; padding:12px; margin:16px 0; border-radius:10px}
+legend, label, .note, .names {font-size:14px; color:#47615b}
+legend {padding:0 5px; font-weight:600}
+.dates {grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+input, label {display:block; width:100%; min-width:0}
+input, button {font:inherit; color:inherit; padding:9px; background:white; border:1px solid #aebeb9; border-radius:7px}
+input {font-size:16px}
+label input {margin-top:4px}
+button {color:#046656; font-size:14px; font-weight:600; cursor:pointer}
+button:hover {background:#f1f7f3}
+button:disabled {opacity:.5; cursor:default}
+#add {color:white; background:#086553; width:100%}
+#add:hover {background:#084c40}
+.note {margin:18px 0 12px}
+.period {border-left:4px solid #278673; background:#eff7f4; padding:10px 14px; margin:12px 0; overflow-wrap:anywhere; break-inside:avoid}
+.gap {border-color:#c07a19; background:#fff5df; color:#73450a}
+.overlap, .warning {border-color:#bc4732; background:#fff0ed; color:#912e1f; overflow-wrap:anywhere}
+@media(max-width:850px) {
+  .layout {grid-template-columns:1fr}
+  section {padding:16px}
+  main {margin:26px auto}
+}
+@media(max-width:470px) {
+  .dates {grid-template-columns:1fr}
+  small {font-size:11px}
+  h2 {font-size:17px}
+}
+@media print {
+  body,header {background:white; color:black}
+  main {width:100%; margin:0}
+  header small,main>p,h1,section:first-child,button {display:none}
+  .layout {display:block}
+  section {border:0}
+}

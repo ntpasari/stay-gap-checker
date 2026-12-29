@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Stay Gap Checker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="stays.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><strong><span aria-hidden="true">☾</span> Stay Gap Checker</strong><small>Works offline</small></header>
+<main>
+<h1>Is every night covered?</h1>
+<p>Compare hotel dates for one traveller or group. A checkout and check-in on the same day fit together.</p>
+<div class="layout">
+<section>
+<div class="bar"><h2>Trip dates</h2><button type="button" id="example">Load example</button></div>
+<div class="dates">
+<label>First check-in<input type="date" id="first"></label>
+<label>Final checkout<input type="date" id="last"></label>
+</div>
+<h2>Hotel stays</h2>
+<div id="stays"></div>
+<button type="button" id="add">+ Add stay</button>
+<p class="note">Use a city or nickname. Leave out guest names and booking references.</p>
+<button type="button" id="clear">Clear all</button>
+</section>
+<section id="report">
+<div class="bar"><h2>Nightly coverage</h2><button id="print" type="button" disabled>Print / PDF</button></div>
+<div id="result" aria-live="polite"></div>
+<p class="note">Review gaps against overnight journeys and overlaps against planned early arrivals or late departures.</p>
+</section>
+</div>
+</main>
+<template id="row">
+<fieldset>
+<legend>Stay</legend>
+<div class="bar">
+<input type="text" aria-label="Stay label" placeholder="City or hotel (optional)" maxlength="60" autocomplete="off">
+<button type="button">Remove</button>
+</div>
+<div class="dates">
+<label>Check-in<input type="date"></label>
+<label>Checkout<input type="date"></label>
+</div>
+</fieldset>
+</template>
+</body>
+</html>
